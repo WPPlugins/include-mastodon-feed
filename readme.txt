@@ -5,7 +5,7 @@ Tags: mastodon, status, feed
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 7.4
-Stable tag: 1.14.0
+Stable tag: 1.15.0
 License: MIT
 License URI: https://directory.fsf.org/wiki/License:Expat
 
@@ -153,6 +153,9 @@ Use the following URL to get your ID:
 * No screenshots
 
 == Changelog ==
+
+= 1.15.0 =
+* feat: now supports video attachments
 
 = 1.14.0 =
 * accessibility: add HTML lang attribute for even better screen reader support (thank you @oldrup@mastodon.green)
