@@ -4,7 +4,7 @@ Tags: mastodon, status, feed, adopt-me
 Requires at least: 6.0
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 2.1.3
+Stable tag: 2.2.0
 License: MIT
 License URI: https://directory.fsf.org/wiki/License:Expat
 
@@ -192,7 +192,13 @@ If your Mastodon server needs API authentication you can use the `auth` paramete
 1. Log into your Mastodon instance and go to Settings > Development (https://yourinstance.example.org/settings/applications)
 2. Create a new Application (any name, only check one single scope `read:statuses`)
 3. Add the `auth` mapping configuration to your `wp-config.php` (See very bottom of the included `config-example.php`)
-4. Add your custom `auth` reference to your shortcode
+4. Add your custom `auth` reference to your shortcode, together with the same `instance`
+
+Each token is tied to the `instance` it is configured with and is never sent to any other server:
+
+`define('INCLUDE_MASTODON_FEED_AUTH', ['your_key_name' => ['instance' => 'example.org', 'token' => 'auth_token_value']]);`
+
+Upgrading from 2.1.3 or older: the old format (`'your_key_name' => 'auth_token_value'`) still works, but only if `INCLUDE_MASTODON_FEED_DEFAULT_INSTANCE` is set, and only for that instance.
 
 
 = Known Issues / Todo =
@@ -204,6 +210,16 @@ If your Mastodon server needs API authentication you can use the `auth` paramete
 * No screenshots
 
 == Changelog ==
+
+= 2.2.0 =
+* security: the REST endpoint only fetches feed URLs generated and signed by your site - it could be used to send your auth token to any server
+* security: each auth token is tied to its Mastodon instance (new configuration format, see "API authentication") - the old format only keeps working together with INCLUDE_MASTODON_FEED_DEFAULT_INSTANCE
+* security: display names, content warnings, preview cards and media descriptions are shown as text, so they can no longer inject scripts
+* security: post content and link previews are cleaned with DOMPurify (bundled), and only http(s) links are used - a feed pointed at an untrusted server can no longer inject scripts
+* security: server-side requests use WordPress' safe HTTP API and never follow redirects; PHP curl is no longer required
+* fix: cached and authenticated feeds now also load on sites without pretty permalinks (they failed with a 404 before)
+* note: clear your page cache after updating, and if you use auth, create a new Mastodon access token
+* thank you Sean Durnin (gidibao) for the responsible disclosure
 
 = 2.1.3 =
 * feat: add User-Agent header when going through PHP (auth only) - which enables GoToSocial compatibility (thank you @chris@hallo.ween.de)
